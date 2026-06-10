@@ -122,6 +122,14 @@ All three survived adversarial verification (live GitHub checks for open/linked 
   - A curated issue list goes stale fast — of 27 candidates verified live, several "open unclaimed" issues were already fixed by merged PRs that never referenced the issue number. Always verify against GitHub, not the spreadsheet.
   - "Good first issue" labels can hide structural blockers: one project required authoring a new PyPI library plus physical hardware; another bans AI-assisted PRs on exactly the issues labeled for beginners; another doesn't review external PRs at all. Checking *merge behavior toward outside contributors* is as important as checking the issue itself.
 
+## Appendix: Vetted Backup Issues
+
+The course allows swapping issues with no penalty during Phase I. These runner-ups passed the same live verification and adversarial review (open, unassigned, unclaimed, no PR in any state attempting them, active maintainers, current setup docs — verified 2026-06-10) and are my fallbacks if my chosen issue develops a blocker:
+
+1. **[Automattic/pocket-casts-ios#1952 — Player doesn't appear as the first screen when using RtL language](https://github.com/Automattic/pocket-casts-ios/issues/1952)** (6/6). A crisp UI bug with exact repro steps and a screen recording in the issue body: in right-to-left languages, tapping the mini player opens the Bookmarks tab instead of Now Playing. The suspect tab-paging math in `PlayerContainerViewController+Scroll.swift` has no RTL handling. The repo merges external PRs, documents a dedicated `make external_contributor` setup, and ships CLAUDE.md/AGENTS.md. Trade-off: Swift/UIKit is outside my core stack, but the fix is small and localized, and I'm on macOS with Xcode. Automattic is the canonical remote-first company (fully distributed since 2005, US-based).
+
+2. **[Consensys/teku#10247 — Add option to log as JSON](https://github.com/Consensys/teku/issues/10247)** (5/6). Add a `--log-format=json` CLI flag to an Ethereum consensus client, wiring a Log4j2 JSON layout through the existing logging config — with a merged reference implementation of the identical feature in sibling project web3signer (PR #1146) to model on. Trade-offs: Java/Gradle is a stretch from my Python/TS base, a CLA is required, and one maintainer initially preferred a docs-only approach (though another applied `good first issue` two days later) — so step one would be confirming the flag-based approach in the thread. Consensys is verified remote-first with Americas-friendly time zones.
+
 ## Resources
 
 - Chosen issue: https://github.com/pulumi/pulumi-awsx/issues/1365
